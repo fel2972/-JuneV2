@@ -1,0 +1,175 @@
+:root {
+    --primary: #ff7eb3;
+    --secondary: #ff758c;
+    --bg: #ffdde1;
+    --text: #5a3e46;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Mali', cursive;
+    background: linear-gradient(135deg, var(--bg), #ee9ca7);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Floating Hearts Background */
+.hearts-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.heart-float {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 20px;
+    animation: floatUp 10s linear infinite;
+    bottom: -20px;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 400px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.card-stack {
+    position: relative;
+    width: 90%;
+    height: 400px;
+}
+
+.card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(255, 117, 140, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: bottom center;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    will-change: transform, opacity;
+    user-select: none;
+}
+
+.card h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.card p.hint {
+    font-size: 14px;
+    color: #999;
+    position: absolute;
+    bottom: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+.card.swiped {
+    transform: translateY(-150%) rotate(-15deg) scale(0.8) !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Photo Upload Styling */
+.photo-container {
+    width: 100%;
+    height: 250px;
+    border: 3px dashed var(--primary);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    background: rgba(255, 126, 179, 0.1);
+    transition: all 0.3s;
+}
+
+.photo-container:hover {
+    background: rgba(255, 126, 179, 0.2);
+}
+
+.photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+.photo-container .placeholder {
+    color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 1;
+}
+
+.photo-container .placeholder svg {
+    width: 50px;
+    height: 50px;
+}
+
+.final-message {
+    font-size: 28px !important;
+    color: var(--secondary) !important;
+    margin-top: 15px;
+}
+
+.emoji-large {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
